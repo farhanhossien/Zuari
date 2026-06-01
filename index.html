@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juari — বাংলা কার্ড খেলার ট্র্যাকার</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0f;
+      --surface: #16161a;
+      --surface2: #1e1e24;
+      --border: #2a2a35;
+      --accent: #e8c84a;
+      --accent2: #c44b3a;
+      --accent3: #4ab8c4;
+      --text: #f0ede6;
+      --muted: #7a7a8a;
+      --win: #4ac47a;
+      --lose: #c44b3a;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Tiro Bangla', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* === HEADER === */
+    header {
+      text-align: center;
+      padding: 2rem 1rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '♠ ♥ ♦ ♣';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 8rem;
+      opacity: 0.04;
+      letter-spacing: 2rem;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 8vw, 4rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      line-height: 1;
+      position: relative;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* === LAYOUT === */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    /* === SCOREBOARD === */
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .score-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+    .score-card.dak-team {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(232, 200, 74, 0.1);
+    }
+    .score-card .team-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .score-card .team-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      word-break: break-word;
+    }
+    .score-card .points {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent);
+      transition: color 0.3s;
+    }
+    .score-card .points.negative { color: var(--lose); }
+    .score-card .round-change {
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      min-height: 1.2em;
+      font-weight: 600;
+    }
+    .round-change.plus { color: var(--win); }
+    .round-change.minus { color: var(--lose); }
+    .progress-bar-wrap {
+      margin-top: 0.8rem;
+      background: var(--surface2);
+      border-radius: 4px;
+      height: 6px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+    .progress-bar.negative { background: var(--lose); width: 0% !important; }
+    .round-badge {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #000;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+      letter-spacing: 0.1em;
+    }
+
+    /* === CHAT === */
+    .chat-area {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+      max-height: 420px;
+      overflow: hidden;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      scroll-behavior: smooth;
+    }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-track { background: transparent; }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .msg {
+      display: flex;
+      gap: 0.6rem;
+      animation: fadeUp 0.3s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg.user { flex-direction: row-reverse; }
+    .msg-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .msg.bot .msg-avatar { background: var(--accent); color: #000; }
+    .msg.user .msg-avatar { background: var(--surface2); }
+    .msg-bubble {
+      background: var(--surface2);
+      border-radius: 14px;
+      padding: 0.65rem 0.9rem;
+      max-width: 78%;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user .msg-bubble {
+      background: #1e3a4a;
+      color: #d0f0f8;
+    }
+    .msg.bot .msg-bubble {
+      border: 1px solid var(--border);
+    }
+    .typing-indicator {
+      display: none;
+      gap: 4px;
+      align-items: center;
+      padding: 0.5rem 0.9rem;
+    }
+    .typing-indicator.active { display: flex; }
+    .typing-indicator span {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      animation: bounce 1.2s infinite;
+    }
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-6px); }
+    }
+
+    /* === INPUT === */
+    .chat-input-wrap {
+      border-top: 1px solid var(--border);
+      padding: 0.8rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-end;
+    }
+    .chat-input {
+      flex: 1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      color: var(--text);
+      font-family: 'Tiro Bangla', serif;
+      font-size: 0.95rem;
+      resize: none;
+      outline: none;
+      max-height: 120px;
+      line-height: 1.5;
+      transition: border-color 0.2s;
+    }
+    .chat-input:focus { border-color: var(--accent); }
+    .chat-input::placeholder { color: var(--muted); }
+    .send-btn {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .send-btn:hover { background: #f0d85a; }
+    .send-btn:active { transform: scale(0.94); }
+    .send-btn:disabled { background: var(--border); cursor: not-allowed; }
+
+    /* === QUICK BUTTONS === */
+    .quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0 0.2rem;
+    }
+    .qbtn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Tiro Bangla', serif;
+      font-size: 0.82rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .qbtn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* === HISTORY === */
+    .history-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .history-header {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .history-list {
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .history-item {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr 1fr;
+      gap: 0.5rem;
+      align-items: center;
+      padding: 0.5rem 0.7rem;
+      background: var(--surface2);
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+    .h-round { color: var(--muted); font-size: 0.7rem; }
+    .h-dak { color: var(--accent); }
+    .h-pts { text-align: right; font-weight: 600; }
+    .h-pts.plus { color: var(--win); }
+    .h-pts.minus { color: var(--lose); }
+    .empty-history {
+      text-align: center;
+      color: var(--muted);
+      padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    /* === WIN OVERLAY === */
+    .win-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s ease;
+    }
+    .win-overlay.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .win-card {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      max-width: 360px;
+      width: 90%;
+      animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .win-card .trophy { font-size: 4rem; margin-bottom: 1rem; }
+    .win-card h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .win-card p { color: var(--muted); margin-bottom: 1.5rem; }
+    .win-card button {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      padding: 0.75rem 2rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .win-card button:hover { background: #f0d85a; }
+
+    /* === RESET === */
+    .reset-btn {
+      text-align: center;
+    }
+    .reset-btn button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Tiro Bangla', serif;
+      font-size: 0.85rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .reset-btn button:hover {
+      border-color: var(--lose);
+      color: var(--lose);
+    }
+
+    @media (max-width: 480px) {
+      .scoreboard { grid-template-columns: 1fr 1fr; }
+      .score-card .points { font-size: 2.2rem; }
+      .msg-bubble { max-width: 88%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🃏 JUARI</h1>
+  <p>বাংলা কার্ড খেলার পয়েন্ট ট্র্যাকার</p>
+</header>
+
+<div class="container">
+
+  <!-- SCOREBOARD -->
+  <div class="scoreboard">
+    <div class="score-card" id="card-team1">
+      <div class="team-label">দল ১</div>
+      <div class="team-name" id="name-team1">—</div>
+      <div class="points" id="pts-team1">০</div>
+      <div class="round-change" id="change-team1"></div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="bar-team1" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="score-card" id="card-team2">
+      <div class="team-label">দল ২</div>
+      <div class="team-name" id="name-team2">—</div>
+      <div class="points" id="pts-team2">০</div>
+      <div class="round-change" id="change-team2"></div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="bar-team2" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-area">
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg bot">
+        <div class="msg-avatar">🃏</div>
+        <div class="msg-bubble">Juari-তে স্বাগতম! 🎴
+
+দুটি দলের নাম বলুন — খেলা শুরু করি!</div>
+      </div>
+    </div>
+    <div class="msg bot" style="padding:0.3rem 0.9rem;">
+      <div class="typing-indicator" id="typing">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="chat-input-wrap">
+      <textarea class="chat-input" id="chat-input" rows="1" placeholder="এখানে লিখুন..." onInput="autoResize(this)"></textarea>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- QUICK BUTTONS -->
+  <div class="quick-btns" id="quick-btns"></div>
+
+  <!-- ROUND HISTORY -->
+  <div class="history-section">
+    <div class="history-header">
+      <span>রাউন্ড ইতিহাস</span>
+      <span id="round-count">০টি রাউন্ড</span>
+    </div>
+    <div class="history-list" id="history-list">
+      <div class="empty-history">এখনো কোনো রাউন্ড শেষ হয়নি</div>
+    </div>
+  </div>
+
+  <div class="reset-btn">
+    <button onclick="resetGame()">🔄 নতুন খেলা শুরু করুন</button>
+  </div>
+</div>
+
+<!-- WIN OVERLAY -->
+<div class="win-overlay" id="win-overlay">
+  <div class="win-card">
+    <div class="trophy">🏆</div>
+    <h2 id="win-team-name">দল জিতেছে!</h2>
+    <p id="win-detail"></p>
+    <button onclick="resetGame()">নতুন খেলা শুরু করুন</button>
+  </div>
+</div>
+
+<script>
+// ========== STATE ==========
+let state = {
+  team1: { name: '', points: 0 },
+  team2: { name: '', points: 0 },
+  round: 0,
+  history: [],
+  conversationHistory: [],
+  gameOver: false,
+  namesSet: false
+};
+
+const SYSTEM_PROMPT = `তুমি "Juari" অ্যাপের AI assistant। এটি একটি বাংলা কার্ড খেলার পয়েন্ট ট্র্যাকার — ২টি দলের মধ্যে খেলা হয়।
+
+## খেলার মূল নিয়ম:
+- খেলা শেষ হয় ৫০ পয়েন্টে — যে দল আগে ৫০ পয়েন্ট পাবে সে জিতবে
+- প্রতিটি রাউন্ডে একটি দল "দাক" দেয়: ৭, ৮, অথবা ৯
+- মোট কার্ড ১৬টি — দাকদাতা যতটা বলেছে ততটা তুলতে পারলে জেতে
+
+## পয়েন্ট হিসাব:
+দাকদাতা দল:
+- দাক তুলতে পারলে → সেই দাকের পয়েন্ট যোগ হয় (উদাহরণ: ৭ দাক দিয়ে তুললে → +৭)
+- দাক তুলতে না পারলে → সেই দাকের পয়েন্ট বিয়োগ হয় (উদাহরণ: ৮ দাক দিয়ে না পারলে → -৮)
+Opponent দল:
+- ৪টি বা তার বেশি কার্ড তুললে → +৪
+- ৪টির কম কার্ড তুললে → -৪
+
+## তোমার কাজ:
+১. খেলার শুরুতে দলের নাম জিজ্ঞেস করো
+২. প্রতিটি রাউন্ডে ধাপে ধাপে জিজ্ঞেস করো: কোন দল দাক দিয়েছে, দাক কত, দাক তুলতে পেরেছে কিনা, opponent কতটা কার্ড তুলেছে
+৩. রাউন্ড শেষে পয়েন্ট হিসাব করে JSON আউটপুট দাও এবং সংক্ষেপে স্কোর জানাও
+৪. ৫০+ পয়েন্ট হলে বিজয়ী ঘোষণা করো
+
+## JSON আউটপুট (রাউন্ড শেষ হলে ONLY):
+রাউন্ড শেষে তোমার উত্তরের শেষে এই JSON block যোগ করো (কোনো markdown ছাড়া):
+SCORE_UPDATE:{"team1_delta": X, "team2_delta": Y, "round": N, "dak_team": "team1 বা team2", "dak": 7/8/9}
+
+যেখানে:
+- team1_delta: team1-এর এই রাউন্ডে পয়েন্ট পরিবর্তন (positive বা negative integer)
+- team2_delta: team2-এর এই রাউন্ডে পয়েন্ট পরিবর্তন
+- round: রাউন্ড নম্বর
+- dak_team: কোন দল দাক দিয়েছিল ("team1" বা "team2")
+- dak: দাক সংখ্যা (7, 8, বা 9)
+
+এছাড়াও দলের নাম পেলে:
+TEAM_NAMES:{"team1": "নাম১", "team2": "নাম২"}
+
+## গুরুত্বপূর্ণ:
+- সবসময় বাংলায় কথা বলো
+- সংক্ষেপে কথা বলো
+- পয়েন্ট ট্র্যাকিং তুমি করবে না — শুধু delta জানাও, app বাকিটা করবে
+- কোনো preamble ছাড়া সরাসরি কথা বলো`;
+
+// ========== API ==========
+async function callClaude(userMsg) {
+  state.conversationHistory.push({ role: 'user', content: userMsg });
+
+  const contextMsg = `বর্তমান অবস্থা:
+দল ১ (${state.team1.name || 'অজানা'}): ${state.team1.points} পয়েন্ট
+দল ২ (${state.team2.name || 'অজানা'}): ${state.team2.points} পয়েন্ট
+রাউন্ড: ${state.round}
+দলের নাম নির্ধারিত: ${state.namesSet ? 'হ্যাঁ' : 'না'}
+
+ব্যবহারকারীর বার্তা: ${userMsg}`;
+
+  const messages = [
+    ...state.conversationHistory.slice(0, -1),
+    { role: 'user', content: contextMsg }
+  ];
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: SYSTEM_PROMPT,
+      messages
+    })
+  });
+
+  const data = await res.json();
+  const text = data.content?.[0]?.text || 'দুঃখিত, কোনো সমস্যা হয়েছে।';
+
+  state.conversationHistory.push({ role: 'assistant', content: text });
+  return text;
+}
+
+// ========== PARSE AI RESPONSE ==========
+function parseResponse(text) {
+  let displayText = text;
+
+  // Extract TEAM_NAMES
+  const nameMatch = text.match(/TEAM_NAMES:\{([^}]+)\}/);
+  if (nameMatch) {
+    try {
+      const names = JSON.parse('{' + nameMatch[1] + '}');
+      if (names.team1) state.team1.name = names.team1;
+      if (names.team2) state.team2.name = names.team2;
+      state.namesSet = true;
+      updateScoreboard();
+    } catch(e) {}
+    displayText = displayText.replace(/TEAM_NAMES:\{[^}]+\}/, '').trim();
+  }
+
+  // Extract SCORE_UPDATE
+  const scoreMatch = text.match(/SCORE_UPDATE:\{([^}]+)\}/);
+  if (scoreMatch) {
+    try {
+      const update = JSON.parse('{' + scoreMatch[1] + '}');
+      applyScore(update);
+    } catch(e) {}
+    displayText = displayText.replace(/SCORE_UPDATE:\{[^}]+\}/, '').trim();
+  }
+
+  return displayText;
+}
+
+function applyScore(update) {
+  const d1 = update.team1_delta || 0;
+  const d2 = update.team2_delta || 0;
+
+  state.team1.points += d1;
+  state.team2.points += d2;
+  state.round = update.round || state.round + 1;
+
+  state.history.push({
+    round: state.round,
+    dakTeam: update.dak_team,
+    dak: update.dak,
+    d1, d2
+  });
+
+  updateScoreboard(d1, d2);
+  updateHistory();
+
+  // Check win
+  if (state.team1.points >= 50) announceWinner(state.team1.name, state.team1.points);
+  else if (state.team2.points >= 50) announceWinner(state.team2.name, state.team2.points);
+}
+
+// ========== UI ==========
+function toBanglaNum(n) {
+  const d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  return String(Math.abs(n)).replace(/\d/g, x => d[x]);
+}
+
+function updateScoreboard(d1, d2) {
+  // Team 1
+  const p1 = state.team1.points;
+  document.getElementById('name-team1').textContent = state.team1.name || '—';
+  const pts1El = document.getElementById('pts-team1');
+  pts1El.textContent = (p1 < 0 ? '-' : '') + toBanglaNum(p1);
+  pts1El.className = 'points' + (p1 < 0 ? ' negative' : '');
+
+  // Team 2
+  const p2 = state.team2.points;
+  document.getElementById('name-team2').textContent = state.team2.name || '—';
+  const pts2El = document.getElementById('pts-team2');
+  pts2El.textContent = (p2 < 0 ? '-' : '') + toBanglaNum(p2);
+  pts2El.className = 'points' + (p2 < 0 ? ' negative' : '');
+
+  // Round changes
+  if (d1 !== undefined) {
+    const c1El = document.getElementById('change-team1');
+    c1El.textContent = (d1 >= 0 ? '+' : '') + d1 + ' পয়েন্ট';
+    c1El.className = 'round-change ' + (d1 >= 0 ? 'plus' : 'minus');
+
+    const c2El = document.getElementById('change-team2');
+    c2El.textContent = (d2 >= 0 ? '+' : '') + d2 + ' পয়েন্ট';
+    c2El.className = 'round-change ' + (d2 >= 0 ? 'plus' : 'minus');
+  }
+
+  // Progress bars
+  const pct1 = Math.max(0, Math.min(100, p1 / 50 * 100));
+  const pct2 = Math.max(0, Math.min(100, p2 / 50 * 100));
+  const bar1 = document.getElementById('bar-team1');
+  const bar2 = document.getElementById('bar-team2');
+  bar1.style.width = pct1 + '%';
+  bar1.className = 'progress-bar' + (p1 < 0 ? ' negative' : '');
+  bar2.style.width = pct2 + '%';
+  bar2.className = 'progress-bar' + (p2 < 0 ? ' negative' : '');
+}
+
+function updateHistory() {
+  const list = document.getElementById('history-list');
+  document.getElementById('round-count').textContent = toBanglaNum(state.history.length) + 'টি রাউন্ড';
+
+  if (state.history.length === 0) {
+    list.innerHTML = '<div class="empty-history">এখনো কোনো রাউন্ড শেষ হয়নি</div>';
+    return;
+  }
+
+  list.innerHTML = state.history.slice().reverse().map(h => {
+    const t1Name = state.team1.name || 'দল ১';
+    const t2Name = state.team2.name || 'দল ২';
+    const dakName = h.dakTeam === 'team1' ? t1Name : t2Name;
+    return `<div class="history-item">
+      <span class="h-round">R${h.round}</span>
+      <span class="h-dak">${dakName} — দাক ${h.dak}</span>
+      <span class="h-pts ${h.d1 >= 0 ? 'plus' : 'minus'}">${t1Name}: ${h.d1 >= 0 ? '+' : ''}${h.d1}</span>
+      <span class="h-pts ${h.d2 >= 0 ? 'plus' : 'minus'}">${t2Name}: ${h.d2 >= 0 ? '+' : ''}${h.d2}</span>
+    </div>`;
+  }).join('');
+}
+
+function announceWinner(name, pts) {
+  state.gameOver = true;
+  document.getElementById('win-team-name').textContent = name + ' জিতেছে! 🎉';
+  document.getElementById('win-detail').textContent = `${pts} পয়েন্ট নিয়ে চ্যাম্পিয়ন!`;
+  document.getElementById('win-overlay').classList.add('active');
+}
+
+function addMessage(text, role) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = `
+    <div class="msg-avatar">${role === 'bot' ? '🃏' : '👤'}</div>
+    <div class="msg-bubble">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+  `;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function setTyping(show) {
+  document.getElementById('typing').className = 'typing-indicator' + (show ? ' active' : '');
+}
+
+function setQuickBtns(btns) {
+  const wrap = document.getElementById('quick-btns');
+  wrap.innerHTML = btns.map(b =>
+    `<button class="qbtn" onclick="quickSend('${b}')">${b}</button>`
+  ).join('');
+}
+
+function quickSend(text) {
+  document.getElementById('chat-input').value = text;
+  sendMessage();
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+// ========== SEND ==========
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || state.gameOver) return;
+
+  input.value = '';
+  input.style.height = 'auto';
+  setQuickBtns([]);
+  addMessage(text, 'user');
+
+  const sendBtn = document.getElementById('send-btn');
+  sendBtn.disabled = true;
+  setTyping(true);
+
+  try {
+    const response = await callClaude(text);
+    setTyping(false);
+    const display = parseResponse(response);
+    if (display) addMessage(display, 'bot');
+    updateQuickBtns(response);
+  } catch(e) {
+    setTyping(false);
+    addMessage('দুঃখিত, সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।', 'bot');
+  }
+
+  sendBtn.disabled = false;
+  document.getElementById('chat-messages').scrollTop = 99999;
+}
+
+function updateQuickBtns(response) {
+  const r = response.toLowerCase();
+  if (!state.namesSet) {
+    setQuickBtns([]);
+  } else if (r.includes('দাক') && r.includes('কোন দল')) {
+    setQuickBtns([state.team1.name || 'দল ১', state.team2.name || 'দল ২']);
+  } else if (r.includes('দাক কত') || r.includes('৭, ৮')) {
+    setQuickBtns(['৭', '৮', '৯']);
+  } else if (r.includes('তুলতে পেরেছে') || r.includes('দাক তুলতে')) {
+    setQuickBtns(['হ্যাঁ', 'না']);
+  } else if (r.includes('কতটি কার্ড') || r.includes('opponent')) {
+    setQuickBtns(['৪ বা তার বেশি', '৪টির কম']);
+  } else if (r.includes('পরের রাউন্ড') || r.includes('রাউন্ড শুরু')) {
+    setQuickBtns(['পরের রাউন্ড শুরু করো']);
+  }
+}
+
+// ========== RESET ==========
+function resetGame() {
+  state = {
+    team1: { name: '', points: 0 },
+    team2: { name: '', points: 0 },
+    round: 0,
+    history: [],
+    conversationHistory: [],
+    gameOver: false,
+    namesSet: false
+  };
+
+  document.getElementById('win-overlay').classList.remove('active');
+  document.getElementById('chat-messages').innerHTML = `
+    <div class="msg bot">
+      <div class="msg-avatar">🃏</div>
+      <div class="msg-bubble">Juari-তে স্বাগতম! 🎴\n\nদুটি দলের নাম বলুন — খেলা শুরু করি!</div>
+    </div>`;
+  document.getElementById('change-team1').textContent = '';
+  document.getElementById('change-team2').textContent = '';
+  setQuickBtns([]);
+  updateScoreboard();
+  updateHistory();
+}
+
+// ========== KEYBOARD ==========
+document.getElementById('chat-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+</script>
+</body>
+</html>
