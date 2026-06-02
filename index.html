@@ -21,82 +21,80 @@
 
     .container { max-width: 600px; margin: 0 auto; padding: 1.4rem 1rem; width: 100%; flex: 1; display: flex; flex-direction: column; gap: 1.2rem; }
 
-    /* SETUP SCREEN */
-    .setup-screen { display: flex; flex-direction: column; gap: 1rem; }
-    .setup-screen h2 { font-family: 'Syne', sans-serif; font-size: 1rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
-    .players-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
-    .player-input { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.9rem; color: var(--text); font-family: 'Tiro Bangla', serif; font-size: 0.95rem; outline: none; width: 100%; transition: border-color 0.2s; }
+    /* ===== SETUP ===== */
+    .setup-screen { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .section-label { font-family: 'Syne', sans-serif; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.1rem; }
+
+    .team-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .team-block-header { font-family: 'Syne', sans-serif; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.2rem; }
+    .team-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .player-input { background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 0.65rem 0.85rem; color: var(--text); font-family: 'Tiro Bangla', serif; font-size: 0.95rem; outline: none; width: 100%; transition: border-color 0.2s; }
     .player-input:focus { border-color: var(--accent); }
     .player-input::placeholder { color: var(--muted); }
-    .btn-primary { background: var(--accent); color: #000; border: none; border-radius: 10px; padding: 0.85rem; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; width: 100%; letter-spacing: 0.05em; transition: background 0.2s, transform 0.1s; }
+
+    /* point target */
+    .target-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .target-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+    .target-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); border-radius: 9px; padding: 0.65rem 0.3rem; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.18s; }
+    .target-btn.active { background: var(--accent); border-color: var(--accent); color: #000; }
+    .target-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+    .btn-primary { background: var(--accent); color: #000; border: none; border-radius: 10px; padding: 0.9rem; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; width: 100%; letter-spacing: 0.05em; transition: background 0.2s, transform 0.1s; }
     .btn-primary:hover { background: #f0d85a; }
     .btn-primary:active { transform: scale(0.97); }
-    .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 10px; padding: 0.75rem; font-family: 'Tiro Bangla', serif; font-size: 0.9rem; cursor: pointer; width: 100%; transition: all 0.2s; }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary:disabled { background: var(--surface2); color: var(--muted); cursor: not-allowed; }
 
-    /* RANDOM RESULT */
-    .random-result { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; }
-    .random-result.show { display: block; }
-    .random-result h3 { font-family: 'Syne', sans-serif; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.9rem; text-align: center; }
-    .teams-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-    .team-preview-card { background: var(--surface2); border-radius: 10px; padding: 0.9rem; text-align: center; }
-    .team-preview-card .tpc-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .team-preview-card .tpc-players { font-size: 1rem; color: var(--text); line-height: 1.7; }
-
-    /* SCOREBOARD */
+    /* ===== SCOREBOARD ===== */
     .scoreboard { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .score-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; text-align: center; position: relative; transition: border-color 0.3s, box-shadow 0.3s; }
+    .score-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; text-align: center; transition: border-color 0.3s, box-shadow 0.3s; }
     .score-card.leading { border-color: var(--accent); box-shadow: 0 0 20px rgba(232,200,74,0.1); }
-    .score-card .team-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
-    .score-card .team-name { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
-    .score-card .team-players { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.6rem; min-height: 1.1em; }
-    .score-card .points { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; line-height: 1; color: var(--accent); transition: color 0.3s; }
+    .score-card .team-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.15rem; }
+    .score-card .team-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .score-card .team-players { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.55rem; }
+    .score-card .points { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1; color: var(--accent); }
     .score-card .points.negative { color: var(--lose); }
-    .round-change { font-size: 0.82rem; margin-top: 0.5rem; min-height: 1.2em; font-weight: 600; }
+    .round-change { font-size: 0.8rem; margin-top: 0.4rem; min-height: 1.1em; font-weight: 600; }
     .round-change.plus { color: var(--win); }
     .round-change.minus { color: var(--lose); }
-    .progress-bar-wrap { margin-top: 0.8rem; background: var(--surface2); border-radius: 4px; height: 6px; overflow: hidden; }
+    .progress-bar-wrap { margin-top: 0.75rem; background: var(--surface2); border-radius: 4px; height: 5px; overflow: hidden; }
     .progress-bar { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.5s ease; }
+    .target-label { font-size: 0.68rem; color: var(--muted); margin-top: 0.3rem; }
 
-    /* ROUND FORM */
-    .round-form { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; display: flex; flex-direction: column; gap: 1rem; }
-    .round-form h2 { font-family: 'Syne', sans-serif; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+    /* ===== ROUND FORM ===== */
+    .round-form { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.95rem; }
+    .round-form-title { font-family: 'Syne', sans-serif; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
     .form-row { display: flex; flex-direction: column; gap: 0.4rem; }
     .form-row label { font-size: 0.82rem; color: var(--muted); }
     .seg-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .seg-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 0.5rem 1rem; font-family: 'Tiro Bangla', serif; font-size: 0.9rem; cursor: pointer; transition: all 0.18s; flex: 1; min-width: 60px; text-align: center; }
+    .seg-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 0.55rem 0.9rem; font-family: 'Tiro Bangla', serif; font-size: 0.9rem; cursor: pointer; transition: all 0.18s; flex: 1; text-align: center; }
     .seg-btn.active { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
     .seg-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
 
-    /* HISTORY */
+    /* ===== HISTORY ===== */
     .history-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .history-header { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); font-family: 'Syne', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+    .history-header { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); font-family: 'Syne', sans-serif; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
     .history-list { padding: 0.5rem; display: flex; flex-direction: column; gap: 0.3rem; max-height: 200px; overflow-y: auto; }
-    .history-item { display: grid; grid-template-columns: 2rem 1fr 1fr 1fr; gap: 0.5rem; align-items: center; padding: 0.5rem 0.7rem; background: var(--surface2); border-radius: 8px; font-size: 0.8rem; }
-    .h-round { color: var(--muted); font-size: 0.7rem; }
+    .history-item { display: grid; grid-template-columns: 2rem 1fr 1fr 1fr; gap: 0.5rem; align-items: center; padding: 0.5rem 0.6rem; background: var(--surface2); border-radius: 8px; font-size: 0.78rem; }
+    .h-round { color: var(--muted); font-size: 0.68rem; }
     .h-dak { color: var(--accent); }
     .h-pts { text-align: right; font-weight: 600; }
     .h-pts.plus { color: var(--win); }
     .h-pts.minus { color: var(--lose); }
     .empty-history { text-align: center; color: var(--muted); padding: 1.5rem; font-size: 0.85rem; }
 
-    /* WIN OVERLAY */
-    .win-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.87); z-index: 100; align-items: center; justify-content: center; }
+    /* ===== WIN OVERLAY ===== */
+    .win-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; align-items: center; justify-content: center; }
     .win-overlay.active { display: flex; }
-    .win-card { background: var(--surface); border: 2px solid var(--accent); border-radius: 20px; padding: 3rem 2.5rem; text-align: center; max-width: 360px; width: 90%; animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+    .win-card { background: var(--surface); border: 2px solid var(--accent); border-radius: 20px; padding: 2.5rem 2rem; text-align: center; max-width: 340px; width: 90%; animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1); }
     @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .win-card .trophy { font-size: 4rem; margin-bottom: 1rem; }
-    .win-card h2 { font-family: 'Syne', sans-serif; font-size: 1.8rem; color: var(--accent); margin-bottom: 0.5rem; }
-    .win-card p { color: var(--muted); margin-bottom: 1.5rem; }
+    .win-card .trophy { font-size: 4rem; margin-bottom: 0.8rem; }
+    .win-card h2 { font-family: 'Syne', sans-serif; font-size: 1.6rem; color: var(--accent); margin-bottom: 0.4rem; }
+    .win-card p { color: var(--muted); margin-bottom: 1.4rem; font-size: 0.9rem; }
 
     .reset-btn { text-align: center; }
     .reset-btn button { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: 'Tiro Bangla', serif; font-size: 0.85rem; padding: 0.5rem 1.2rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
     .reset-btn button:hover { border-color: var(--lose); color: var(--lose); }
-
-    @media (max-width: 420px) {
-      .score-card .points { font-size: 2.4rem; }
-      .history-item { grid-template-columns: 1.5rem 1fr 1fr 1fr; font-size: 0.74rem; }
-    }
   </style>
 </head>
 <body>
@@ -108,29 +106,41 @@
 
 <div class="container">
 
-  <!-- SETUP SCREEN -->
+  <!-- ===== SETUP SCREEN ===== -->
   <div id="setup-screen" class="setup-screen">
-    <h2>৪ জনের নাম দিন</h2>
-    <div class="players-grid">
-      <input class="player-input" id="p1" placeholder="খেলোয়াড় ১" />
-      <input class="player-input" id="p2" placeholder="খেলোয়াড় ২" />
-      <input class="player-input" id="p3" placeholder="খেলোয়াড় ৩" />
-      <input class="player-input" id="p4" placeholder="খেলোয়াড় ৪" />
-    </div>
-    <button class="btn-primary" onclick="randomTeams()">🎲 র‍্যান্ডম দল বানাও</button>
 
-    <div class="random-result" id="random-result">
-      <h3>দলের বিভাজন</h3>
-      <div class="teams-preview" id="teams-preview"></div>
+    <div class="team-block">
+      <div class="team-block-header">⬆ দল ১ — উপরের ২ জন</div>
+      <div class="team-inputs">
+        <input class="player-input" id="p1" placeholder="খেলোয়াড় ১" />
+        <input class="player-input" id="p2" placeholder="খেলোয়াড় ২" />
+      </div>
     </div>
 
-    <button class="btn-primary" id="start-btn" onclick="startGame()" style="background:#2a2a35; color: var(--muted); pointer-events:none;">খেলা শুরু করুন ▶</button>
+    <div class="team-block">
+      <div class="team-block-header">⬇ দল ২ — নিচের ২ জন</div>
+      <div class="team-inputs">
+        <input class="player-input" id="p3" placeholder="খেলোয়াড় ৩" />
+        <input class="player-input" id="p4" placeholder="খেলোয়াড় ৪" />
+      </div>
+    </div>
+
+    <div class="target-block">
+      <div class="section-label">কত পয়েন্টে জয়?</div>
+      <div class="target-btns">
+        <div class="target-btn" onclick="selectTarget(20)">20</div>
+        <div class="target-btn" onclick="selectTarget(30)">30</div>
+        <div class="target-btn active" onclick="selectTarget(50)">50</div>
+        <div class="target-btn" onclick="selectTarget(100)">100</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startGame()">খেলা শুরু করুন ▶</button>
   </div>
 
-  <!-- GAME SCREEN (hidden initially) -->
+  <!-- ===== GAME SCREEN ===== -->
   <div id="game-screen" style="display:none; flex-direction:column; gap:1.2rem;">
 
-    <!-- SCOREBOARD -->
     <div class="scoreboard">
       <div class="score-card" id="card-team1">
         <div class="team-label">দল ১</div>
@@ -139,6 +149,7 @@
         <div class="points" id="pts-team1">০</div>
         <div class="round-change" id="change-team1"></div>
         <div class="progress-bar-wrap"><div class="progress-bar" id="bar-team1" style="width:0%"></div></div>
+        <div class="target-label" id="target-label1"></div>
       </div>
       <div class="score-card" id="card-team2">
         <div class="team-label">দল ২</div>
@@ -147,24 +158,24 @@
         <div class="points" id="pts-team2">০</div>
         <div class="round-change" id="change-team2"></div>
         <div class="progress-bar-wrap"><div class="progress-bar" id="bar-team2" style="width:0%"></div></div>
+        <div class="target-label" id="target-label2"></div>
       </div>
     </div>
 
-    <!-- ROUND FORM -->
     <div class="round-form" id="round-form">
-      <h2>রাউন্ড <span id="round-num">১</span></h2>
+      <div class="round-form-title">রাউন্ড <span id="round-num">১</span></div>
 
       <div class="form-row">
         <label>কোন দল দাক দিয়েছে?</label>
         <div class="seg-btns">
-          <div class="seg-btn" id="dak-team1" onclick="selectDakTeam('team1')"></div>
-          <div class="seg-btn" id="dak-team2" onclick="selectDakTeam('team2')"></div>
+          <div class="seg-btn" id="dak-t1" onclick="selectDakTeam('team1')"></div>
+          <div class="seg-btn" id="dak-t2" onclick="selectDakTeam('team2')"></div>
         </div>
       </div>
 
       <div class="form-row">
         <label>দাক কত?</label>
-        <div class="seg-btns">
+        <div class="seg-btns" id="dak-vals">
           <div class="seg-btn" onclick="selectDak(7)">৭</div>
           <div class="seg-btn" onclick="selectDak(8)">৮</div>
           <div class="seg-btn" onclick="selectDak(9)">৯</div>
@@ -173,7 +184,7 @@
 
       <div class="form-row">
         <label>দাক তুলতে পেরেছে?</label>
-        <div class="seg-btns">
+        <div class="seg-btns" id="dak-result-btns">
           <div class="seg-btn" onclick="selectDakResult(true)">হ্যাঁ ✓</div>
           <div class="seg-btn" onclick="selectDakResult(false)">না ✗</div>
         </div>
@@ -181,16 +192,15 @@
 
       <div class="form-row">
         <label>Opponent কতটা কার্ড তুলেছে?</label>
-        <div class="seg-btns">
+        <div class="seg-btns" id="opp-btns">
           <div class="seg-btn" onclick="selectOpponent(true)">৪ বা বেশি</div>
           <div class="seg-btn" onclick="selectOpponent(false)">৪-এর কম</div>
         </div>
       </div>
 
-      <button class="btn-primary" id="submit-round" onclick="submitRound()" style="opacity:0.4; pointer-events:none;">রাউন্ড যোগ করুন</button>
+      <button class="btn-primary" id="submit-round" onclick="submitRound()" disabled>রাউন্ড যোগ করুন</button>
     </div>
 
-    <!-- HISTORY -->
     <div class="history-section">
       <div class="history-header">
         <span>রাউন্ড ইতিহাস</span>
@@ -220,62 +230,31 @@
 let state = {
   team1: { name: '', players: [], points: 0 },
   team2: { name: '', players: [], points: 0 },
+  target: 50,
   round: 1,
   history: [],
   gameOver: false,
-  // current round selections
   dakTeam: null, dak: null, dakResult: null, opponentOk: null
 };
 
 // ===== SETUP =====
-function randomTeams() {
-  const names = ['p1','p2','p3','p4'].map(id => document.getElementById(id).value.trim()).filter(Boolean);
-  if (names.length < 2) { alert('কমপক্ষে ২ জনের নাম দিন'); return; }
-
-  // shuffle
-  for (let i = names.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [names[i], names[j]] = [names[j], names[i]];
-  }
-
-  const half = Math.ceil(names.length / 2);
-  const t1 = names.slice(0, half);
-  const t2 = names.slice(half);
-
-  const preview = document.getElementById('teams-preview');
-  preview.innerHTML = `
-    <div class="team-preview-card">
-      <div class="tpc-label">দল ১</div>
-      <div class="tpc-players">${t1.join('<br>')}</div>
-    </div>
-    <div class="team-preview-card">
-      <div class="tpc-label">দল ২</div>
-      <div class="tpc-players">${t2.join('<br>')}</div>
-    </div>`;
-  document.getElementById('random-result').classList.add('show');
-
-  // store for start
-  state.team1.players = t1;
-  state.team2.players = t2;
-
-  // enable start
-  const sb = document.getElementById('start-btn');
-  sb.style.background = ''; sb.style.color = ''; sb.style.pointerEvents = '';
+function selectTarget(val) {
+  state.target = val;
+  document.querySelectorAll('.target-btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.textContent) === val);
+  });
 }
 
 function startGame() {
-  const names = ['p1','p2','p3','p4'].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+  const p1 = document.getElementById('p1').value.trim() || 'খেলোয়াড় ১';
+  const p2 = document.getElementById('p2').value.trim() || 'খেলোয়াড় ২';
+  const p3 = document.getElementById('p3').value.trim() || 'খেলোয়াড় ৩';
+  const p4 = document.getElementById('p4').value.trim() || 'খেলোয়াড় ৪';
 
-  // if no random was done, just split sequentially
-  if (state.team1.players.length === 0) {
-    if (names.length < 2) { alert('কমপক্ষে ২ জনের নাম দিন'); return; }
-    const half = Math.ceil(names.length / 2);
-    state.team1.players = names.slice(0, half);
-    state.team2.players = names.slice(half);
-  }
-
-  state.team1.name = state.team1.players.join(' & ') || 'দল ১';
-  state.team2.name = state.team2.players.join(' & ') || 'দল ২';
+  state.team1.players = [p1, p2];
+  state.team2.players = [p3, p4];
+  state.team1.name = p1 + ' & ' + p2;
+  state.team2.name = p3 + ' & ' + p4;
 
   document.getElementById('setup-screen').style.display = 'none';
   const gs = document.getElementById('game-screen');
@@ -285,8 +264,10 @@ function startGame() {
   document.getElementById('name-team2').textContent = state.team2.name;
   document.getElementById('players-team1').textContent = state.team1.players.join(', ');
   document.getElementById('players-team2').textContent = state.team2.players.join(', ');
-  document.getElementById('dak-team1').textContent = state.team1.name;
-  document.getElementById('dak-team2').textContent = state.team2.name;
+  document.getElementById('dak-t1').textContent = state.team1.name;
+  document.getElementById('dak-t2').textContent = state.team2.name;
+  document.getElementById('target-label1').textContent = 'লক্ষ্য: ' + state.target;
+  document.getElementById('target-label2').textContent = 'লক্ষ্য: ' + state.target;
 
   updateScoreboard();
 }
@@ -294,21 +275,25 @@ function startGame() {
 // ===== ROUND FORM =====
 function selectDakTeam(team) {
   state.dakTeam = team;
-  document.getElementById('dak-team1').classList.toggle('active', team === 'team1');
-  document.getElementById('dak-team2').classList.toggle('active', team === 'team2');
+  document.getElementById('dak-t1').classList.toggle('active', team === 'team1');
+  document.getElementById('dak-t2').classList.toggle('active', team === 'team2');
   checkFormReady();
 }
 
 function selectDak(val) {
   state.dak = val;
-  document.querySelectorAll('.form-row:nth-child(2) .seg-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
+  document.querySelectorAll('#dak-vals .seg-btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.textContent.replace(/[^\d]/g,'')) === val || b.textContent.replace('৭','7').replace('৮','8').replace('৯','9') == val);
+  });
+  // simpler: mark by index
+  const map = {7:0, 8:1, 9:2};
+  document.querySelectorAll('#dak-vals .seg-btn').forEach((b,i) => b.classList.toggle('active', i === map[val]));
   checkFormReady();
 }
 
 function selectDakResult(val) {
   state.dakResult = val;
-  const btns = document.querySelectorAll('.form-row:nth-child(3) .seg-btn');
+  const btns = document.querySelectorAll('#dak-result-btns .seg-btn');
   btns[0].classList.toggle('active', val === true);
   btns[1].classList.toggle('active', val === false);
   checkFormReady();
@@ -316,7 +301,7 @@ function selectDakResult(val) {
 
 function selectOpponent(val) {
   state.opponentOk = val;
-  const btns = document.querySelectorAll('.form-row:nth-child(4) .seg-btn');
+  const btns = document.querySelectorAll('#opp-btns .seg-btn');
   btns[0].classList.toggle('active', val === true);
   btns[1].classList.toggle('active', val === false);
   checkFormReady();
@@ -324,9 +309,7 @@ function selectOpponent(val) {
 
 function checkFormReady() {
   const ready = state.dakTeam && state.dak && state.dakResult !== null && state.opponentOk !== null;
-  const btn = document.getElementById('submit-round');
-  btn.style.opacity = ready ? '1' : '0.4';
-  btn.style.pointerEvents = ready ? 'auto' : 'none';
+  document.getElementById('submit-round').disabled = !ready;
 }
 
 function submitRound() {
@@ -341,36 +324,33 @@ function submitRound() {
 
   state.team1.points += d1;
   state.team2.points += d2;
-  state.history.push({ round: state.round, dakTeam: state.dakTeam, dak: state.dak, d1, d2 });
+  state.history.push({ round: state.round, dakTeam: state.dakTeam, dak: state.dak, dakSuccess: state.dakResult, d1, d2 });
   state.round++;
 
   updateScoreboard(d1, d2);
   updateHistory();
   resetForm();
 
-  if (state.team1.points >= 50) announceWinner(state.team1.name, state.team1.points);
-  else if (state.team2.points >= 50) announceWinner(state.team2.name, state.team2.points);
+  if (state.team1.points >= state.target) announceWinner(state.team1.name, state.team1.points);
+  else if (state.team2.points >= state.target) announceWinner(state.team2.name, state.team2.points);
 }
 
 function resetForm() {
   state.dakTeam = null; state.dak = null; state.dakResult = null; state.opponentOk = null;
   document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('round-num').textContent = toBn(state.round);
+  // re-set team names on dak buttons (they get cleared)
+  document.getElementById('dak-t1').textContent = state.team1.name;
+  document.getElementById('dak-t2').textContent = state.team2.name;
+  document.getElementById('round-num').textContent = state.round;
   checkFormReady();
 }
 
 // ===== UI =====
-function toBn(n) {
-  return String(Math.abs(n)).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-}
-
 function updateScoreboard(d1, d2) {
   const p1 = state.team1.points, p2 = state.team2.points;
   const e1 = document.getElementById('pts-team1'), e2 = document.getElementById('pts-team2');
-  e1.textContent = (p1 < 0 ? '-' : '') + toBn(p1);
-  e1.className = 'points' + (p1 < 0 ? ' negative' : '');
-  e2.textContent = (p2 < 0 ? '-' : '') + toBn(p2);
-  e2.className = 'points' + (p2 < 0 ? ' negative' : '');
+  e1.textContent = p1; e1.className = 'points' + (p1 < 0 ? ' negative' : '');
+  e2.textContent = p2; e2.className = 'points' + (p2 < 0 ? ' negative' : '');
 
   if (d1 !== undefined) {
     const c1 = document.getElementById('change-team1'), c2 = document.getElementById('change-team2');
@@ -380,23 +360,25 @@ function updateScoreboard(d1, d2) {
     c2.className = 'round-change ' + (d2 >= 0 ? 'plus' : 'minus');
   }
 
-  document.getElementById('bar-team1').style.width = Math.max(0, Math.min(100, p1/50*100)) + '%';
-  document.getElementById('bar-team2').style.width = Math.max(0, Math.min(100, p2/50*100)) + '%';
-
+  const pct1 = Math.max(0, Math.min(100, (p1 / state.target) * 100));
+  const pct2 = Math.max(0, Math.min(100, (p2 / state.target) * 100));
+  document.getElementById('bar-team1').style.width = pct1 + '%';
+  document.getElementById('bar-team2').style.width = pct2 + '%';
   document.getElementById('card-team1').classList.toggle('leading', p1 > p2);
   document.getElementById('card-team2').classList.toggle('leading', p2 > p1);
 }
 
 function updateHistory() {
   const list = document.getElementById('history-list');
-  document.getElementById('round-count').textContent = toBn(state.history.length) + 'টি রাউন্ড';
+  document.getElementById('round-count').textContent = state.history.length + 'টি রাউন্ড';
   if (!state.history.length) { list.innerHTML = '<div class="empty-history">এখনো কোনো রাউন্ড শেষ হয়নি</div>'; return; }
   const t1 = state.team1.name, t2 = state.team2.name;
   list.innerHTML = state.history.slice().reverse().map(h => {
     const dakName = h.dakTeam === 'team1' ? t1 : t2;
+    const status = h.dakSuccess ? '✓' : '✗';
     return `<div class="history-item">
-      <span class="h-round">R${h.round}</span>
-      <span class="h-dak">${dakName} — ${h.dak}</span>
+      <span class="h-round" style="color:var(--muted);font-size:0.68rem">R${h.round}</span>
+      <span class="h-dak" style="color:var(--accent);font-size:0.78rem">${dakName} ${h.dak} ${status}</span>
       <span class="h-pts ${h.d1>=0?'plus':'minus'}">${h.d1>=0?'+':''}${h.d1}</span>
       <span class="h-pts ${h.d2>=0?'plus':'minus'}">${h.d2>=0?'+':''}${h.d2}</span>
     </div>`;
@@ -406,23 +388,21 @@ function updateHistory() {
 function announceWinner(name, pts) {
   state.gameOver = true;
   document.getElementById('win-team-name').textContent = name + ' জিতেছে! 🎉';
-  document.getElementById('win-detail').textContent = pts + ' পয়েন্ট নিয়ে চ্যাম্পিয়ন!';
+  document.getElementById('win-detail').textContent = pts + ' পয়েন্ট — চ্যাম্পিয়ন!';
   document.getElementById('win-overlay').classList.add('active');
 }
 
 function resetGame() {
-  state = { team1:{name:'',players:[],points:0}, team2:{name:'',players:[],points:0}, round:1, history:[], gameOver:false, dakTeam:null, dak:null, dakResult:null, opponentOk:null };
+  state = { team1:{name:'',players:[],points:0}, team2:{name:'',players:[],points:0}, target:50, round:1, history:[], gameOver:false, dakTeam:null, dak:null, dakResult:null, opponentOk:null };
   document.getElementById('win-overlay').classList.remove('active');
   document.getElementById('game-screen').style.display = 'none';
-  const ss = document.getElementById('setup-screen');
-  ss.style.display = 'flex';
+  document.getElementById('setup-screen').style.display = 'flex';
   ['p1','p2','p3','p4'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('random-result').classList.remove('show');
-  const sb = document.getElementById('start-btn');
-  sb.style.background = '#2a2a35'; sb.style.color = 'var(--muted)'; sb.style.pointerEvents = 'none';
+  document.querySelectorAll('.target-btn').forEach(b => b.classList.toggle('active', b.textContent === '50'));
   document.getElementById('change-team1').textContent = '';
   document.getElementById('change-team2').textContent = '';
+  document.getElementById('history-list').innerHTML = '<div class="empty-history">এখনো কোনো রাউন্ড শেষ হয়নি</div>';
 }
 </script>
 </body>
-  </html>
+</html>
